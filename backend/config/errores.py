@@ -5,7 +5,7 @@ import logging
 from django.db.models import ProtectedError
 from django.http import JsonResponse
 from rest_framework import status
-from rest_framework.exceptions import APIException, ValidationError
+from rest_framework.exceptions import APIException, NotAuthenticated, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import exception_handler
 
@@ -52,7 +52,9 @@ def manejar_error(exc, context):
     else:
         detalle = getattr(exc, 'detail', None)
         codigo = getattr(detalle, 'code', None) or CODIGOS.get(respuesta.status_code, 'error')
-        mensaje = str(detalle) if isinstance(detalle, str) else MENSAJES.get(respuesta.status_code)
+        mensaje = MENSAJES.get(respuesta.status_code)
+        if isinstance(detalle, str) and not isinstance(exc, NotAuthenticated):
+            mensaje = str(detalle)
         respuesta.data = cuerpo_error(codigo, mensaje or MENSAJES[400])
     return respuesta
 
