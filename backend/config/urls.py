@@ -7,6 +7,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/salud', salud),
     path('api/auth/', include('usuarios.urls')),
+    path('api/', include('servicios.urls')),
 ]
 
 handler404 = 'config.errores.ruta_no_encontrada'
