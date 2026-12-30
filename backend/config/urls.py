@@ -7,3 +7,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/salud', salud),
 ]
+
+handler404 = 'config.errores.ruta_no_encontrada'
+handler500 = 'config.errores.error_interno'
