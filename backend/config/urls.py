@@ -1,11 +1,12 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 
 from .views import salud
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/salud', salud),
+    path('api/auth/', include('usuarios.urls')),
 ]
 
 handler404 = 'config.errores.ruta_no_encontrada'

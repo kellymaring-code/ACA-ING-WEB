@@ -19,6 +19,9 @@ MENSAJES = {
     500: 'Ocurrió un error inesperado',
 }
 
+# Para los errores que no traen un código propio
+CODIGOS = {401: 'token_invalido', 403: 'permission_denied', 404: 'not_found'}
+
 
 class Conflicto(APIException):
     """La petición es válida, pero choca con el estado actual de los datos."""
@@ -48,9 +51,7 @@ def manejar_error(exc, context):
         respuesta.data = cuerpo_error('datos_invalidos', MENSAJES[400], respuesta.data)
     else:
         detalle = getattr(exc, 'detail', None)
-        codigo = getattr(detalle, 'code', None) or {403: 'permission_denied'}.get(
-            respuesta.status_code, 'not_found'
-        )
+        codigo = getattr(detalle, 'code', None) or CODIGOS.get(respuesta.status_code, 'error')
         mensaje = str(detalle) if isinstance(detalle, str) else MENSAJES.get(respuesta.status_code)
         respuesta.data = cuerpo_error(codigo, mensaje or MENSAJES[400])
     return respuesta
