@@ -6,8 +6,8 @@ from servicios.models import Servicio
 from usuarios.models import Usuario
 
 SERVICIOS = [
-    ('Corte de cabello', 'Asesoría de estilo, lavado y corte a tijera o máquina.', 45, 35_000),
-    ('Arreglo de barba', 'Perfilado con navaja, toalla caliente y aceite hidratante.', 30, 22_000),
+    ('Corte de cabello', 'Lavado, corte y secado según tu tipo de rostro.', 45, 45_000),
+    ('Diseño de cejas', 'Depilación con hilo y perfilado a tu medida.', 30, 22_000),
     ('Manicure', 'Limpieza, forma y esmaltado tradicional o semipermanente.', 60, 40_000),
     ('Limpieza facial', 'Exfoliación, extracción y mascarilla según tu tipo de piel.', 60, 75_000),
     ('Masaje relajante', 'Masaje de cuerpo completo con aceites esenciales.', 90, 110_000),
