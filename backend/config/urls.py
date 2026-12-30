@@ -8,6 +8,7 @@ urlpatterns = [
     path('api/salud', salud),
     path('api/auth/', include('usuarios.urls')),
     path('api/', include('servicios.urls')),
+    path('api/', include('citas.urls')),
 ]
 
 handler404 = 'config.errores.ruta_no_encontrada'
