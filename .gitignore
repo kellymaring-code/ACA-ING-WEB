@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+staticfiles/
+
+# Node
+node_modules/
+dist/
+
+# Configuración local
+.env
+.firebase/
+*.log
