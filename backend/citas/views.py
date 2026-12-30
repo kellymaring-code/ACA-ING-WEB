@@ -1,6 +1,7 @@
 from contextlib import contextmanager
 
 from django.db import IntegrityError, transaction
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
@@ -8,6 +9,7 @@ from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
 
 from config.errores import Conflicto
+from config.esquema import errores
 
 from .models import Cita
 from .serializers import CitaSerializer, EstadoSerializer
@@ -25,14 +27,27 @@ def sin_cruces():
         raise
 
 
+@extend_schema(tags=['Citas'])
+@extend_schema_view(
+    list=extend_schema(
+        parameters=[OpenApiParameter('estado', str, enum=Cita.Estado.values)],
+        responses={200: CitaSerializer(many=True), **errores(400, 401)},
+    ),
+    retrieve=extend_schema(responses={200: CitaSerializer, **errores(401, 404)}),
+    create=extend_schema(responses={201: CitaSerializer, **errores(400, 401, 409)}),
+    update=extend_schema(responses={200: CitaSerializer, **errores(400, 401, 404, 409)}),
+    partial_update=extend_schema(responses={200: CitaSerializer, **errores(400, 401, 404, 409)}),
+    destroy=extend_schema(responses={204: None, **errores(401, 404)}),
+)
 class CitaViewSet(ModelViewSet):
     """Citas de la persona que inició sesión. El administrador ve y gestiona todas."""
 
+    queryset = Cita.objects.select_related('servicio', 'cliente')
     serializer_class = CitaSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        citas = Cita.objects.select_related('servicio', 'cliente')
+        citas = super().get_queryset()
         if not self.request.user.is_staff:
             citas = citas.filter(cliente=self.request.user)
         if self.action == 'list' and 'estado' in self.request.query_params:
@@ -56,6 +71,7 @@ class CitaViewSet(ModelViewSet):
         with sin_cruces():
             serializer.save(**cambios)
 
+    @extend_schema(responses={200: CitaSerializer, **errores(400, 401, 403, 404, 409)})
     @action(detail=True, methods=['patch'], serializer_class=EstadoSerializer)
     def estado(self, request, pk=None):
         """Confirma, completa o cancela una cita. El cliente solo puede cancelar."""

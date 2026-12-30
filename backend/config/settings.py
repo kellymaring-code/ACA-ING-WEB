@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     'django.contrib.postgres',
     'corsheaders',
     'rest_framework',
+    'drf_spectacular',
     'usuarios',
     'servicios',
     'citas',
@@ -98,6 +99,7 @@ REST_FRAMEWORK = {
     'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer'],
     'DEFAULT_PARSER_CLASSES': ['rest_framework.parsers.JSONParser'],
     'EXCEPTION_HANDLER': 'config.errores.manejar_error',
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'SEARCH_PARAM': 'buscar',
     'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework_simplejwt.authentication.JWTAuthentication'],
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
@@ -106,9 +108,16 @@ REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {'acceso': '30/min'},
 }
 
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'API de reservas de citas',
+    'DESCRIPTION': 'Para probar las rutas protegidas, ingresa en /api/auth/ingreso, copia el token '
+    'y pégalo en el botón Authorize.',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+}
+
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(hours=8),
-    'UPDATE_LAST_LOGIN': False,
 }
 
 if not DEBUG:
