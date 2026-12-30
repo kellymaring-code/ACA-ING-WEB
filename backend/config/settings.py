@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     'django.contrib.postgres',
     'corsheaders',
     'rest_framework',
+    'usuarios',
 ]
 
 MIDDLEWARE = [
@@ -74,6 +75,12 @@ DATABASES = {
     )
 }
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+AUTH_USER_MODEL = 'usuarios.Usuario'
+AUTH_PASSWORD_VALIDATORS = [
+    {'NAME': f'django.contrib.auth.password_validation.{validador}'}
+    for validador in ('MinimumLengthValidator', 'CommonPasswordValidator', 'NumericPasswordValidator')
+]
 
 LANGUAGE_CODE = 'es-co'
 TIME_ZONE = 'America/Bogota'
