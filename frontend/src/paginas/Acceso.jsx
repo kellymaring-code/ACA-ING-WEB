@@ -4,7 +4,6 @@ import { Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, Navigate, useLocation } from 'react-router-dom'
-import { z } from 'zod'
 
 import { Campo } from '@/componentes/Campo'
 import { Flor } from '@/componentes/Flor'
@@ -14,6 +13,7 @@ import { FieldGroup } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { api } from '@/lib/api'
 import { aplicarErrores } from '@/lib/formularios'
+import { z } from '@/lib/validacion'
 import { useSesion } from '@/sesion/contexto'
 
 const correo = z.email('Escribe un correo válido, como ana@correo.com')

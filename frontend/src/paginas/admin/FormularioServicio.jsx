@@ -2,7 +2,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Controller, useForm } from 'react-hook-form'
 import { toast } from 'sonner'
-import { z } from 'zod'
 
 import { Campo } from '@/componentes/Campo'
 import { Button } from '@/components/ui/button'
@@ -12,6 +11,7 @@ import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { api } from '@/lib/api'
 import { aplicarErrores } from '@/lib/formularios'
+import { z } from '@/lib/validacion'
 
 const numero = (mensaje) => z.number({ error: mensaje }).int(mensaje)
 
