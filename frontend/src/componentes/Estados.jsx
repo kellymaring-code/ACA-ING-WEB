@@ -6,7 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 import { Flor } from './Flor'
 
-/** Espera con siluetas. Si tarda, explica por qué: el plan gratuito duerme la API sin uso. */
+/** Espera con siluetas. Si tarda, lo explica: los planes gratuitos suspenden la API y la base sin uso. */
 export function Cargando({ filas = 4 }) {
   const [tarda, setTarda] = useState(false)
   useEffect(() => {
@@ -19,7 +19,7 @@ export function Cargando({ filas = 4 }) {
       <span className="sr-only">Cargando</span>
       {tarda && (
         <p className="text-muted-foreground">
-          Estamos despertando el servidor. La primera vez puede tardar un minuto.
+          Estamos despertando el servidor. Ya casi está.
         </p>
       )}
       {Array.from({ length: filas }, (_, fila) => (
