@@ -25,8 +25,6 @@ if not SECRET_KEY:
     raise ImproperlyConfigured('Falta la variable de entorno SECRET_KEY')
 
 ALLOWED_HOSTS = lista('ALLOWED_HOSTS', 'localhost,127.0.0.1')
-# Render informa en esta variable el dominio que asignó a la API
-ALLOWED_HOSTS += lista('RENDER_EXTERNAL_HOSTNAME')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
