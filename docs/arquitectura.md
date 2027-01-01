@@ -8,7 +8,7 @@ flowchart LR
     subgraph google[Google Cloud]
         web[Frontend<br/>React, Tailwind y shadcn/ui<br/>Firebase Hosting]
     end
-    subgraph render[Render]
+    subgraph vercel[Vercel]
         api[API REST<br/>Django y DRF]
     end
     subgraph neon[Neon]
@@ -21,6 +21,30 @@ flowchart LR
 
 La API solo acepta peticiones de navegador desde el dominio del frontend (CORS). Las claves y la
 conexión a la base se guardan en variables de entorno, nunca en el repositorio.
+
+## Despliegue
+
+| Componente | Servicio gratuito | Configuración |
+| --- | --- | --- |
+| Frontend | Firebase Hosting, plan Spark | `frontend/firebase.json` y `frontend/.env.production` |
+| API | Vercel, plan Hobby | `backend/vercel.json`, con `backend` como directorio raíz |
+| Base de datos | Neon, plan Free | `DATABASE_URL`, guardada en Vercel |
+
+Cada cambio en `main` vuelve a publicar la API: aplica las migraciones y carga los servicios de
+ejemplo que falten. La API se ejecuta en Portland porque la base está en Oregon, y así cada consulta
+recorre menos distancia.
+
+Variables que se definen en Vercel: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`,
+`CORS_ALLOWED_ORIGINS`, `ADMIN_CORREO` y `ADMIN_CLAVE`.
+
+Para publicar el frontend:
+
+```bash
+cd frontend
+npm run build
+npx firebase-tools login
+npx firebase-tools deploy --only hosting
+```
 
 ## Modelo entidad-relación
 
